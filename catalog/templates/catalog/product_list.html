@@ -18,8 +18,9 @@
             </a>
         </div>
 
-        <form method="get" class="row g-2 align-items-center">
-            <div class="col-md-4">
+        <form method="get" class="row g-4 align-items-start">
+
+            <div class="col-12 col-md-6 col-lg-4">
                 <select name="category" class="form-select" aria-label="Категория">
                     <option value="">Все категории</option>
                     {% for cat in categories %}
@@ -30,25 +31,29 @@
                 </select>
             </div>
 
-            <div class="col-md-5">
+            <div class="col-12 col-md-6 col-lg-4">
                 <input type="text"
-                       name="q"
-                       value="{{ search_query }}"
-                       class="form-control"
-                       placeholder="Поиск по названию...">
+                    name="q"
+                    value="{{ search_query }}"
+                    class="form-control"
+                    placeholder="Поиск по названию...">
             </div>
 
-            <div class="col-md-3 d-flex gap-2">
+            <div class="col-12 col-md-6 col-lg-4">
                 <button type="submit" class="btn btn-primary w-100">
                     Применить
                 </button>
+
                 {% if current_category or search_query %}
-                    <a href="{% url 'catalog:products' %}" class="btn btn-outline-secondary">
-                        Сброс
-                    </a>
+                    <div class="text-end mt-2">
+                        <a href="{% url 'catalog:products' %}" class="text-muted small">
+                            Сбросить фильтры
+                        </a>
+                    </div>
                 {% endif %}
             </div>
-        </form>
+
+        </form> 
     </div>
 
     <section class="catalog-products">
